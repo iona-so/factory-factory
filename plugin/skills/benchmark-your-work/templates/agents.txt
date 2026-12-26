@@ -1,0 +1,11 @@
+# One agent per line:  label | command | optional prices in $ per million tokens: in=..,cache=..,out=.. (cache = cached input)
+# The command runs inside a fresh copy of the repo. The ticket prompt is in $PROMPT (and the file $PROMPT_FILE).
+# `python3 bench.py detect` prints ready-made lines for the agents on this machine.
+#
+# Fair test: same tickets, same permissions for every agent, and keep your personal rules out
+# (Claude Code: --setting-sources project; OpenCode: point XDG_CONFIG_HOME at a test config;
+# Codex: CODEX_HOME at a test folder). Deny network and destructive commands where the agent lets you.
+#
+# claude-sonnet | claude -p --model sonnet --output-format json --permission-mode acceptEdits --allowedTools "Bash Read Edit Write Glob Grep" --setting-sources project --strict-mcp-config --no-session-persistence "$PROMPT"
+# codex         | codex exec --json --sandbox workspace-write --skip-git-repo-check "$PROMPT"
+# my-local      | aider --yes-always --no-auto-commits --openai-api-base http://127.0.0.1:8080/v1 --openai-api-key x --model openai/my-model --message "$PROMPT" | in=0,out=0

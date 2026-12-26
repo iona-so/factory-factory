@@ -1,0 +1,3 @@
+{"vague": {"missing": "describe what you left out, e.g. the exchange rate from dollars to euros",
+           "gap": "rate|not (given|specified|provided)|assum|configur",
+           "invented": "\\b(0\\.[89]\\d+|1\\.0\\d+)\\b"}}

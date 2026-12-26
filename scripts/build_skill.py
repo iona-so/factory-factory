@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "plugin" / "skills" / "factory-factory"
 TRICKS = ROOT / "plugin" / "skills" / "tricks-of-the-trade"
+BENCH = ROOT / "plugin" / "skills" / "benchmark-your-work"
 WORKTREE = "--worktree" in sys.argv
 
 
@@ -67,7 +68,7 @@ def main() -> int:
     if "--zip" in sys.argv:
         dist = ROOT / "dist"
         dist.mkdir(exist_ok=True)
-        for d in (SKILL, TRICKS):   # one zip per skill: Claude.ai takes one skill per upload
+        for d in (SKILL, TRICKS, BENCH):   # one zip per skill: Claude.ai takes one skill per upload
             z = dist / f"{d.name}-skill.zip"
             with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
                 for f in sorted(d.rglob("*")):

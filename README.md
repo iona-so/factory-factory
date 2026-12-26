@@ -48,6 +48,23 @@ commit, and CI fails when it's out of date.
 A second skill, `tricks-of-the-trade`, installs alongside it: prompts from `tricks/index.json` for when you
 already have the tool and just need a tip.
 
+A third, `benchmark-your-work`, answers "which model or agent can I hand my work to?" with evidence that looks
+like your work. It profiles your git history, matches it to the closest public benchmarks (SWE-bench,
+Terminal-Bench, Aider Polyglot and others, in `plugin/skills/benchmark-your-work/benchmarks.json`) and says what
+they can't tell you. Then, if that matters, it builds your own benchmark with one stdlib file, `bench.py`:
+
+- `mine` turns your past commits that changed code and tests together into tasks (the project at the parent
+  commit, that commit's tests hidden), so nobody else's model has seen the answers;
+- `detect` finds the agents on your machine (Claude Code, Codex, OpenCode, Aider, Gemini CLI, local servers);
+- `verify` proves every hidden test fails before and passes on the reference;
+- `run -j N` runs every agent on every task in parallel, in isolated copies;
+- `grade [--judge]` checks hidden tests, edited old tests, false "tests pass" claims and, on deliberately vague
+  tickets, whether the agent said what was missing or made it up; a judge model also flags changes nobody
+  asked for that the agent didn't mention;
+- `report` writes one HTML page: leaderboard, pass on every rep, cost and time against score, every diff.
+
+Try it in ten minutes: `python3 plugin/skills/benchmark-your-work/scripts/scaffold.py ~/bench/tally --example tally`.
+
 ## MCP server
 
 Any MCP client can use the catalog without installing anything: `https://factoryfactory.dev/mcp`

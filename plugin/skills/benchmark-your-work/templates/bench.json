@@ -1,0 +1,9 @@
+{
+  "test_cmd": "python -m pytest -q",
+  "setup_cmd": null,
+  "timeout_minutes": 20,
+  "reps": 2,
+  "judge": null,
+  "notify_cmd": null,
+  "judge_votes": 1
+}

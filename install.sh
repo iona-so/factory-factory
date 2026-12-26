@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install the Factory Factory skills (factory-factory and tricks-of-the-trade) for every agent harness found on this machine.
+# Install the Factory Factory skills (factory-factory, tricks-of-the-trade and benchmark-your-work) for every agent harness found on this machine.
 #
 #   curl -fsSL https://raw.githubusercontent.com/iona-so/factory-factory/main/install.sh | sh
 #   sh install.sh --only claude,codex      # just these
@@ -17,7 +17,7 @@
 set -eu
 
 RELEASE="https://github.com/iona-so/factory-factory/releases/download/skill-latest"
-NAMES="factory-factory tricks-of-the-trade"
+NAMES="factory-factory tricks-of-the-trade benchmark-your-work"
 ONLY=""; PROJECT=0; FROM=""; UNINSTALL=0
 while [ $# -gt 0 ]; do
   case "$1" in
